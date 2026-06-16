@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Boutique Chudithar Shop</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <h1 id="shop-name-display">Boutique Chudithar Shop</h1>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" data-view="shop">Shop</button>
+      <button class="nav-btn" data-view="cart">
+        Cart <span id="cart-badge" class="badge">0</span>
+      </button>
+      <button class="nav-btn" data-view="admin">Manage Menu</button>
+      <button class="nav-btn" data-view="reports">Reports</button>
+    </nav>
+  </header>
+
+  <main class="main-layout">
+    <!-- Shop View -->
+    <section id="view-shop" class="view active">
+      <div class="category-tabs" id="category-tabs"></div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- Cart View (mobile full page) -->
+    <section id="view-cart" class="view">
+      <div class="cart-panel cart-panel-full">
+        <h2>Your Bill</h2>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <span id="cart-total">₹0</span>
+          </div>
+          <div class="cart-actions">
+            <button id="btn-pay" class="btn btn-primary">Pay Now</button>
+            <button id="btn-print" class="btn btn-secondary">Print Bill</button>
+            <button id="btn-clear" class="btn btn-danger">Clear Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section id="view-admin" class="view">
+      <div class="admin-header">
+        <h2>Manage Menu</h2>
+        <button id="btn-add-item" class="btn btn-primary">+ Add Item</button>
+      </div>
+      <div class="admin-search">
+        <input type="text" id="admin-search" placeholder="Search items...">
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+      <div class="settings-section">
+        <h3>Shop Settings</h3>
+        <form id="settings-form" class="settings-form">
+          <label>Shop Name <input type="text" id="setting-shop-name"></label>
+          <label>Phone <input type="text" id="setting-shop-phone"></label>
+          <label>UPI ID <input type="text" id="setting-upi-id" placeholder="shop@paytm"></label>
+          <label>Admin PIN <input type="password" id="setting-admin-pin" maxlength="6"></label>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Reports View -->
+    <section id="view-reports" class="view">
+      <h2>Sales Reports</h2>
+      <div class="report-tabs">
+        <button class="report-tab active" data-report="daily">Daily</button>
+        <button class="report-tab" data-report="monthly">Monthly</button>
+      </div>
+      <div id="report-daily" class="report-panel active">
+        <label>Date <input type="date" id="report-date"></label>
+        <div id="daily-summary" class="summary-cards"></div>
+        <div id="daily-details" class="report-details"></div>
+        <button id="btn-export-daily" class="btn btn-secondary">Export CSV</button>
+      </div>
+      <div id="report-monthly" class="report-panel">
+        <label>Month <input type="month" id="report-month"></label>
+        <div id="monthly-summary" class="summary-cards"></div>
+        <div id="monthly-details" class="report-details"></div>
+        <button id="btn-export-monthly" class="btn btn-secondary">Export CSV</button>
+      </div>
+    </section>
+
+    <!-- Desktop Cart Sidebar -->
+    <aside id="cart-sidebar" class="cart-sidebar">
+      <h2>Your Bill</h2>
+      <div id="cart-items-sidebar" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cart-total-sidebar">₹0</span>
+        </div>
+        <div class="cart-actions">
+          <button id="btn-pay-sidebar" class="btn btn-primary">Pay Now</button>
+          <button id="btn-print-sidebar" class="btn btn-secondary">Print Bill</button>
+          <button id="btn-clear-sidebar" class="btn btn-danger">Clear Cart</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile floating cart bar (shop view) -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar hidden">
+    <div class="mobile-cart-info">
+      <span id="mobile-cart-count">0 items</span>
+      <strong id="mobile-cart-total">₹0</strong>
+    </div>
+    <button id="mobile-cart-btn" class="btn btn-primary">View Cart</button>
+  </div>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="bottom-nav-btn active" data-view="shop">
+      <span class="bottom-nav-icon">🛍️</span>
+      <span>Shop</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="cart">
+      <span class="bottom-nav-icon">🛒</span>
+      <span>Cart</span>
+      <span id="bottom-cart-badge" class="bottom-badge">0</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="admin">
+      <span class="bottom-nav-icon">⚙️</span>
+      <span>Menu</span>
+    </button>
+    <button class="bottom-nav-btn" data-view="reports">
+      <span class="bottom-nav-icon">📊</span>
+      <span>Reports</span>
+    </button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- PIN Modal -->
+  <div id="pin-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Enter Admin PIN</h3>
+      <input type="password" id="pin-input" maxlength="6" placeholder="PIN">
+      <div class="modal-actions">
+        <button id="pin-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="pin-submit" class="btn btn-primary">Submit</button>
+      </div>
+      <p id="pin-error" class="error-text"></p>
+      <p class="pin-hint">Default Admin PIN: <strong>1234</strong></p>
+    </div>
+  </div>
+
+  <!-- Item Form Modal -->
+  <div id="item-modal" class="modal hidden">
+    <div class="modal-content modal-wide">
+      <h3 id="item-modal-title">Add Item</h3>
+      <form id="item-form">
+        <input type="hidden" id="item-id">
+        <label>Name <input type="text" id="item-name" required></label>
+        <label>Category
+          <select id="item-category" required></select>
+        </label>
+        <label>Price (₹) <input type="number" id="item-price" min="0" step="1" required></label>
+        <label>Image URL (from any website)
+          <input type="url" id="item-image-url" placeholder="https://example.com/image.jpg">
+        </label>
+        <p class="field-hint">Paste a direct image link, or upload a file below.</p>
+        <label>Upload Image <input type="file" id="item-image" accept="image/*"></label>
+        <div id="item-image-preview" class="image-preview"></div>
+        <div class="modal-actions">
+          <button type="button" id="item-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Payment Modal -->
+  <div id="qr-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Pay Now</h3>
+      <p class="qr-amount">Amount: <strong id="qr-amount">₹0</strong></p>
+      <div id="qr-code" class="qr-code"></div>
+      <p class="qr-hint">Scan with any UPI app</p>
+      <div class="modal-actions">
+        <button id="qr-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="qr-confirm" class="btn btn-primary">Mark as Paid</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Bill (hidden, shown only when printing) -->
+  <div id="print-bill" class="print-bill">
+    <h2 id="print-shop-name"></h2>
+    <p id="print-shop-phone"></p>
+    <p id="print-date"></p>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr>
+      </thead>
+      <tbody id="print-items"></tbody>
+      <tfoot>
+        <tr><td colspan="3"><strong>Total</strong></td><td id="print-total"></td></tr>
+      </tfoot>
+    </table>
+    <p class="print-thanks">Thank you for shopping with us!</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
